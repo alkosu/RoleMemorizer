@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Заучивание роли</title>
+
+<!-- Позволяет добавить страницу на домашний экран как отдельное приложение -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Роль">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#141210">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAIAAAB7GkOtAAAWgklEQVR4nO3deZCcdZ3H8Z5JJjdJyAEkAZRD0MgloEJFEA8sUVxcdV2PsoTFQlERcUEURShwC28XdUkt3sqh5aKIIAhqCaIooghCEgIhF5CbJJPMJHP1s3/ItrMQkplnuvvXz/N9vf4Dksy3iuTzTs9Md7fNmDa1AkA87akPACANAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACCo0akPoCH+dOcNu02amPqKcAaq1YH+gYGBgf6Bgd6e3u5t27u7t3Vv29bV1b1xU+fGjZuf3LjpyY2b165bv2r12lWr13V2bkl9MqEJANTNqPb2UWPaK5WOSqVSmTRx+q5+/LZt21esfGLp8pXLlj+2dNnKxQ8vfeTRZX19/Y2/FCoVAYCExo8fd/BB+x980P61f9Pf3//wkmULFz3y1/sX/uWvDyx5dHmWZQkvpNzaZkybmvoG6s+ngMqhs3PLX+578K4//OXO3/9pydIVqc+hbASgnASgfFavWXfHnX+89Vd3/uHue/v7fZqIOhCAchKAEuvcsvXXv/n9jTf/+vd/uKda9Qki8hOAchKACNasXX/DTb+87vqbly1/LPUtFJIAlJMAxJFl2e/uuueqa6+/43d/9ICAYRGAchKAgFasfPzr3/7BT2641VcIGCIBKCcBCGvV6nXf+M4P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">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAIAAAB7GkOtAAAWgklEQVR4nO3deZCcdZ3H8Z5JJjdJyAEkAZRD0MgloEJFEA8sUVxcdV2PsoTFQlERcUEURShwC28XdUkt3sqh5aKIIAhqCaIooghCEgIhF5CbJJPMJHP1s3/ItrMQkplnuvvXz/N9vf4Dksy3iuTzTs9Md7fNmDa1AkA87akPACANAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACCo0akPoCH+dOcNu02amPqKcAaq1YH+gYGBgf6Bgd6e3u5t27u7t3Vv29bV1b1xU+fGjZuf3LjpyY2b165bv2r12lWr13V2bkl9MqEJANTNqPb2UWPaK5WOSqVSmTRx+q5+/LZt21esfGLp8pXLlj+2dNnKxQ8vfeTRZX19/Y2/FCoVAYCExo8fd/BB+x980P61f9Pf3//wkmULFz3y1/sX/uWvDyx5dHmWZQkvpNzaZkybmvoG6s+ngMqhs3PLX+578K4//OXO3/9pydIVqc+hbASgnASgfFavWXfHnX+89Vd3/uHue/v7fZqIOhCAchKAEuvcsvXXv/n9jTf/+vd/uKda9Qki8hOAchKACNasXX/DTb+87vqbly1/LPUtFJIAlJMAxJFl2e/uuueqa6+/43d/9ICAYRGAchKAgFasfPzr3/7BT2641VcIGCIBKCcBCGvV6nXf+M4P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">
+<link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjoi0JfQsNGD0YfQuNCy0LDQvdC40LUg0YDQvtC70LgiLCJzaG9ydF9uYW1lIjoi0KDQvtC70YwiLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsImJhY2tncm91bmRfY29sb3IiOiIjMTQxMjEwIiwidGhlbWVfY29sb3IiOiIjMTQxMjEwIiwic3RhcnRfdXJsIjoiLiJ9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Mono:ital@1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --stage:#141210;
+    --stage-2:#1c1916;
+    --page:#ece2cd;
+    --page-2:#e3d7bc;
+    --ink:#2a2318;
+    --ink-dim:#6b6154;
+    --amber:#e8a33d;
+    --amber-dim:#a97a2e;
+    --mask:#2b2620;
+    --mask-2:#38312a;
+    --red:#b6473f;
+    --blue:#3e6c9e;
+    --green:#4c7a52;
+    --yellow:#c99a2e;
+    --purple:#7a5c8e;
+    --teal:#3f7d7d;
+    --scale:1;
+  }
+  body.night{
+    --page:#3a3a38;
+    --page-2:#323230;
+    --ink:#e7e2d6;
+    --ink-dim:#a29a8c;
+    --mask:#242320;
+    --mask-2:#2c2a26;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0; height:100%; background:var(--stage); color:var(--page); font-family:'IBM Plex Mono',monospace; overscroll-behavior:none;}
+  #app{min-height:100%; display:flex; flex-direction:column;}
+
+  .eyebrow{font-family:'Oswald',sans-serif; font-weight:600; letter-spacing:.18em; text-transform:uppercase; font-size:11px; color:var(--amber-dim);}
+  h1,h2{font-family:'Oswald',sans-serif; margin:0; text-transform:uppercase;}
+
+  /* ---------- Upload screen ---------- */
+  .upload-wrap{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:28px 20px; gap:22px; text-align:center;}
+  .marquee{font-size:26px; font-weight:700; letter-spacing:.04em; color:var(--page);}
+  .marquee span{color:var(--amber);}
+  .sub{color:var(--ink-dim); font-size:13px; max-width:320px; line-height:1.5;}
+  .dropzone{width:100%; max-width:340px; border:2px dashed #4a4238; border-radius:6px; padding:34px 18px; background:var(--stage-2); cursor:pointer; transition:border-color .2s, background .2s;}
+  .dropzone:active, .dropzone.drag{border-color:var(--amber); background:#221d17;}
+  .dropzone .icon{font-size:30px; margin-bottom:10px; color:var(--amber);}
+  .dropzone .label{font-family:'Oswald',sans-serif; font-weight:500; letter-spacing:.06em; text-transform:uppercase; font-size:13px; color:var(--page);}
+  .dropzone .hint{font-size:11px; color:var(--ink-dim); margin-top:6px;}
+  input[type=file]{display:none;}
+  .or{font-size:11px; color:var(--ink-dim); letter-spacing:.1em; text-transform:uppercase;}
+  textarea.paste{width:100%; max-width:340px; height:90px; background:var(--stage-2); border:1px solid #3a332b; border-radius:6px; color:var(--page); font-family:'IBM Plex Mono',monospace; font-size:12px; padding:10px; resize:vertical;}
+  .btn{font-family:'Oswald',sans-serif; font-weight:600; letter-spacing:.06em; text-transform:uppercase; font-size:13px; background:var(--amber); color:#20160a; border:none; border-radius:4px; padding:11px 20px; cursor:pointer;}
+  .btn:active{background:var(--amber-dim);}
+  .btn.ghost{background:transparent; border:1px solid var(--amber-dim); color:var(--amber);}
+
+  /* ---------- Role picker ---------- */
+  .role-wrap{flex:1; display:flex; flex-direction:column; padding:22px 18px 30px; gap:18px;}
+  .role-list{display:flex; flex-wrap:wrap; gap:14px; justify-content:center; padding:6px 0 10px;}
+  .tape{
+    position:relative; padding:12px 20px 11px; font-family:'Oswald',sans-serif; font-weight:600; letter-spacing:.05em;
+    font-size:13px; color:#fff; text-transform:uppercase; cursor:pointer; border:none;
+    clip-path: polygon(6% 0, 100% 0, 94% 100%, 0% 100%);
+    box-shadow: 0 2px 5px rgba(0,0,0,.35);
+    transform: rotate(var(--rot,-1deg));
+    transition: transform .15s;
+  }
+  .tape:active{transform: rotate(0deg) scale(.97);}
+  .tape .count{display:block; font-family:'IBM Plex Mono',monospace; font-weight:400; font-size:10px; opacity:.85; letter-spacing:0; margin-top:2px; text-transform:none;}
+  .tape.selected{outline:2px solid var(--amber); outline-offset:2px;}
+  .no-role{margin-top:auto; padding-top:10px; display:flex; justify-content:center;}
+
+  /* ---------- Main reading screen ---------- */
+  .topbar{display:flex; align-items:center; gap:10px; padding:10px 12px; background:var(--stage-2); border-bottom:1px solid #2a2419; position:sticky; top:0; z-index:5;}
+  .topbar .role-tag{box-sizing:border-box; height:28px; display:inline-flex; align-items:center; font-family:'Oswald',sans-serif; font-weight:600; font-size:13.2px; letter-spacing:.06em; text-transform:uppercase; padding:0 12px; border-radius:3px; color:#fff; white-space:nowrap;}
+  .mode-trigger-btn{box-sizing:border-box; height:28px; display:inline-flex; align-items:center; flex:0 0 auto; background:transparent; border:none; color:var(--amber-dim); font-size:14px; cursor:pointer; padding:0 4px; font-family:'Oswald',sans-serif; letter-spacing:.04em; text-transform:uppercase; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:150px;}
+  .icon-btn{box-sizing:border-box; flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; background:transparent; border:1px solid #3a332b; color:var(--page); border-radius:4px; width:28px; height:28px; font-size:14px; cursor:pointer;}
+  .mode-menu{position:absolute; top:100%; left:0; right:0; background:var(--stage-2); border-bottom:1px solid #2a2419; padding:6px 0; box-shadow:0 10px 18px rgba(0,0,0,.4); z-index:10;}
+  .mode-menu-item{display:block; width:100%; text-align:left; background:transparent; border:none; color:var(--page); font-family:'Oswald',sans-serif; font-size:13px; letter-spacing:.04em; text-transform:uppercase; font-weight:500; padding:12px 18px; cursor:pointer;}
+  .mode-menu-item.active{color:var(--amber); background:rgba(232,163,61,.1);}
+
+  .progress{height:3px; background:#2a2419;}
+
+  .settings-panel{position:absolute; top:100%; left:0; right:0; background:var(--stage-2); border-bottom:1px solid #2a2419; padding:12px 16px; display:flex; flex-direction:column; gap:12px; box-shadow:0 10px 18px rgba(0,0,0,.4); z-index:10;}
+  .settings-row{display:flex; align-items:center; justify-content:space-between; gap:12px;}
+  .settings-label{font-family:'Oswald',sans-serif; font-size:13px; letter-spacing:.04em; text-transform:uppercase; font-weight:500; color:var(--page);}
+  .stepper{display:flex; align-items:center; gap:10px;}
+  .stepper-btn{width:28px; height:28px; border-radius:4px; border:1px solid #3a332b; background:transparent; color:var(--amber); font-size:16px; line-height:1; cursor:pointer;}
+  .stepper-btn:disabled{opacity:.3; cursor:default;}
+  .stepper-val{font-family:'Oswald',sans-serif; font-size:13px; color:var(--page); min-width:34px; text-align:center;}
+  .switch{width:42px; height:24px; border-radius:12px; background:#3a332b; border:none; position:relative; cursor:pointer; padding:0; flex:0 0 auto;}
+  .switch.on{background:var(--amber);}
+  .switch-knob{position:absolute; top:2px; left:2px; width:20px; height:20px; border-radius:50%; background:#f4efe4; transition:left .15s;}
+  .switch.on .switch-knob{left:20px;}
+  .settings-link{align-self:flex-start; background:none; border:none; color:#a89f8f; font-family:'Oswald',sans-serif; font-size:13px; letter-spacing:.04em; text-decoration:underline; text-underline-offset:2px; cursor:pointer; padding:2px 0; margin-top:2px;}
+  .progress-fill{height:100%; background:var(--amber); transition:width .3s ease;}
+
+  .stage{flex:1; overflow-y:auto; padding:14px 0 60px;}
+  .page{max-width:640px; margin:0 auto; background:var(--page); color:var(--ink); border-radius:4px; box-shadow:0 6px 24px rgba(0,0,0,.4); padding:22px 18px 40px; min-height:60vh;}
+
+  .direction{color:var(--ink-dim); font-style:italic; font-size:calc(12.5px * var(--scale)); text-align:center; margin:14px 0; padding:0 10px;}
+
+
+  .toc-wrap{flex:1; display:flex; flex-direction:column; padding-bottom:20px; background:var(--stage);}
+  .toc-header{display:flex; align-items:center; gap:12px; padding:12px; background:var(--stage-2); border-bottom:1px solid #2a2419;}
+  .toc-strict-toggle{display:flex; align-items:center; gap:10px; padding:12px 16px; background:var(--stage-2); border-bottom:1px solid #2a2419; font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--page); cursor:pointer;}
+  .toc-strict-toggle input{width:18px; height:18px; accent-color:var(--amber); cursor:pointer;}
+  .toc-list{background:var(--page); color:var(--ink); margin:14px; border-radius:4px; box-shadow:0 6px 24px rgba(0,0,0,.4); padding:4px 14px; display:flex; flex-direction:column;}
+  .toc-row{text-align:left; background:transparent; border:none; color:var(--ink); font-family:'IBM Plex Mono',monospace; font-size:16.2px; padding:14px 7px; border-bottom:1px solid rgba(0,0,0,.12); cursor:pointer;}
+  .toc-row.active{color:var(--amber-dim); font-weight:600;}
+  .toc-all{font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:.05em; font-weight:600; font-size:15.6px; color:var(--ink-dim);}
+  .toc-all.active{color:var(--amber-dim);}
+  .toc-act-row{display:flex; align-items:center; padding-top:22px; border-bottom:1px solid rgba(0,0,0,.18);}
+  .toc-act{flex:1; font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:.04em; font-weight:600; font-size:15.6px; padding-top:0; border-bottom:none;}
+  .toc-act-collapse{flex:0 0 auto; background:transparent; border:none; color:var(--amber-dim); font-size:16px; cursor:pointer; padding:8px 10px;}
+  .toc-scene{padding-left:26px; font-size:15.6px; color:var(--ink-dim);}
+  .toc-scene.active, .toc-act.active{color:var(--amber-dim); font-weight:600;}
+  .toc-scene.hidden{display:none;}
+  .line{display:flex; gap:10px; margin:16px 0; padding-left:10px; border-left:3px solid transparent;}
+  .line .who{flex:0 0 88px; font-family:'Oswald',sans-serif; font-weight:600; font-size:calc(11px * var(--scale)); letter-spacing:.04em; text-transform:uppercase; padding-top:2px; word-break:break-word;}
+  .line .txt{flex:1; font-size:calc(14.5px * var(--scale)); line-height:1.55; white-space:pre-wrap;}
+  .line.own{background:rgba(232,163,61,.14); border-radius:3px; padding:8px 10px 8px 10px; margin-left:-10px;}
+
+  .mask-block{background:var(--mask); color:#8b7f6b; border-radius:3px; padding:8px 10px; font-size:calc(13px * var(--scale)); letter-spacing:.03em; position:relative; overflow:hidden;
+    background-image: repeating-linear-gradient(135deg, var(--mask-2) 0 6px, var(--mask) 6px 12px);}
+  .mask-block .fw{color:#c9bda3; font-weight:500;}
+  .mask-block .dots{opacity:.5;}
+
+  @keyframes peel{
+    0%{ clip-path: inset(0 0 0 0); }
+    100%{ clip-path: inset(0 0 0 100%); }
+  }
+  .peel-cover{position:absolute; inset:0; background:var(--mask); background-image: repeating-linear-gradient(135deg, var(--mask-2) 0 6px, var(--mask) 6px 12px); animation: peel .45s ease forwards;}
+  .reveal-in{animation: fadein .3s ease;}
+  @keyframes fadein{ from{opacity:0; transform:translateY(3px);} to{opacity:1; transform:translateY(0);} }
+
+  .tap-hint{position:fixed; left:0; right:0; bottom:14px; text-align:center; font-family:'Oswald',sans-serif; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-dim); pointer-events:none; z-index:4;}
+  .done-msg{text-align:center; font-family:'Oswald',sans-serif; letter-spacing:.06em; text-transform:uppercase; color:var(--amber-dim); padding:20px 0; font-size:13px;}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var TAPE_COLORS = [
+    {name:'red', hex:'#b6473f'}, {name:'blue', hex:'#3e6c9e'}, {name:'green', hex:'#4c7a52'},
+    {name:'yellow', hex:'#c99a2e'}, {name:'purple', hex:'#7a5c8e'}, {name:'teal', hex:'#3f7d7d'}
+  ];
+
+  var STORAGE_KEY = 'role-memorizer-state';
+
+  var state = {
+    screen: 'upload',      // upload | role | toc | read
+    scriptText: '',
+    entries: [],             // {type:'line'|'direction'|'act'|'scene', speaker, text, ownIndex, actEntryIdx, sceneEntryIdx}
+    viewEntries: [],          // entries filtered by current selection (act/scene/all)
+    speakers: [],             // [{name, color, count}]
+    sections: {acts:[], scenes:[]},
+    selection: {type:'all', entryIdx:null}, // what part of the script to rehearse
+    myRole: null,
+    mode: 'full',            // full | seq-all | seq-own | hint | firstword
+    pointer: 0,               // reveal pointer (meaning depends on mode)
+    fontScale: 1,             // 1.0 – 1.5, step 0.1
+    nightMode: false,         // dark-gray reading page instead of warm paper
+    settingsOpen: false,       // transient UI state, not persisted
+    modeMenuOpen: false,        // выпадающее меню выбора режима (transient, не сохраняется)
+    tocCollapsedActs: {},       // {actEntryIdx: true} — какие акты свёрнуты в оглавлении (session-only)
+    strictScene: false          // галка "Только текст сцены" — по умолчанию не установлена (текст не обрезается на границе сцены)
+  };
+
+  var app = document.getElementById('app');
+
+  // ---------------- Parsing ----------------
+  function isUpperName(str){
+    var letters = str.match(/[a-zA-Zа-яА-ЯёЁ]/g);
+    if(!letters || !letters.length) return false;
+    var joined = letters.join('');
+    return joined === joined.toUpperCase() && joined !== joined.toLowerCase();
+  }
+
+  function parseScript(text){
+    var norm = text.replace(/\r\n/g,'\n').replace(/\r/g,'\n');
+    var blocks = norm.split(/\n[ \t]*\n+/).map(function(b){return b.trim();}).filter(Boolean);
+    var entries = [];
+    var speakerOrder = [];
+    var speakerCounts = {};
+    var acts = [];
+    var scenes = [];
+    var curActIdx = -1;
+    var curSceneIdx = -1;
+
+    var ACT_RE = /^(?:АКТ|ACT)\s+([^\s.:\-–—()]+)\.?\s*(?:[-–—:]\s*)?([^(\n]*)/i;
+    var SCENE_RE = /^(?:СЦЕНА|SCENE)\s+([^\s.:\-–—()]+)\.?\s*(?:[-–—:]\s*)?([^(\n]*)/i;
+
+    blocks.forEach(function(block){
+      var lines = block.split('\n');
+      var first = lines[0];
+
+      var actM = first.match(ACT_RE);
+      var sceneM = first.match(SCENE_RE);
+
+      if(actM){
+        var idx = entries.length;
+        var title = actM[2].trim().replace(/[.:\s-]+$/,'');
+        curActIdx = idx; curSceneIdx = -1;
+        var actEntry = {type:'act', speaker:null, text:block, number:actM[1], title:title, actEntryIdx: idx, sceneEntryIdx: -1};
+        entries.push(actEntry);
+        acts.push({entryIdx: idx, number: actM[1], title: title});
+        return;
+      }
+      if(sceneM){
+        var idx2 = entries.length;
+        var title2 = sceneM[2].trim().replace(/[.:\s-]+$/,'');
+        curSceneIdx = idx2;
+        var sceneEntry = {type:'scene', speaker:null, text:block, number:sceneM[1], title:title2, actEntryIdx: curActIdx, sceneEntryIdx: idx2};
+        entries.push(sceneEntry);
+        scenes.push({entryIdx: idx2, number: sceneM[1], title: title2, actEntryIdx: curActIdx});
+        return;
+      }
+
+      var m = first.match(/^([^:]{1,50}):\s*(.*)$/);
+      if(m && isUpperName(m[1])){
+        var speaker = m[1].trim().replace(/\s+/g,' ');
+        var rest = [m[2]].concat(lines.slice(1)).join('\n').trim();
+        if(speakerOrder.indexOf(speaker) === -1) speakerOrder.push(speaker);
+        speakerCounts[speaker] = (speakerCounts[speaker]||0) + 1;
+        entries.push({type:'line', speaker: speaker, text: rest, actEntryIdx: curActIdx, sceneEntryIdx: curSceneIdx});
+      } else {
+        entries.push({type:'direction', speaker:null, text: block, actEntryIdx: curActIdx, sceneEntryIdx: curSceneIdx});
+      }
+    });
+
+    var speakers = speakerOrder.map(function(name, i){
+      return {name:name, color: TAPE_COLORS[i % TAPE_COLORS.length].hex, count: speakerCounts[name]};
+    });
+
+    return {entries:entries, speakers:speakers, sections:{acts:acts, scenes:scenes}};
+  }
+
+  function speakerColor(name){
+    for(var i=0;i<state.speakers.length;i++) if(state.speakers[i].name===name) return state.speakers[i].color;
+    return '#555';
+  }
+
+  // Пересобирает "рабочий" список реплик под текущий выбор (весь текст / акт / сцена)
+  // и заново нумерует свои реплики внутри этого выбора.
+  function recomputeView(){
+    var sel = state.selection || {type:'all'};
+    if(sel.type === 'act'){
+      state.viewEntries = state.entries.filter(function(e){ return e.actEntryIdx === sel.entryIdx; });
+    } else if(sel.type === 'scene'){
+      if(state.strictScene){
+        state.viewEntries = state.entries.filter(function(e){ return e.sceneEntryIdx === sel.entryIdx; });
+      } else {
+        // не обрезаем: начинаем с выбранной сцены и продолжаем через следующие до конца текста
+        state.viewEntries = state.entries.slice(sel.entryIdx);
+      }
+    } else {
+      state.viewEntries = state.entries.slice();
+    }
+    assignOwnIndexes();
+  }
+
+  function assignOwnIndexes(){
+    var oi = 0;
+    state.ownEntryIndices = [];
+    (state.viewEntries || []).forEach(function(e, idx){
+      if(e.type==='line' && e.speaker===state.myRole){ e.ownIndex = oi; oi++; state.ownEntryIndices.push(idx); }
+      else { e.ownIndex = -1; }
+    });
+  }
+
+  function ownLineCount(){
+    return (state.viewEntries||[]).filter(function(e){return e.type==='line' && e.speaker===state.myRole;}).length;
+  }
+  function lineCount(){
+    return (state.viewEntries||[]).filter(function(e){return e.type==='line';}).length;
+  }
+
+  function selectionLabel(){
+    var sel = state.selection || {type:'all'};
+    if(sel.type === 'act'){
+      var a = state.sections.acts.filter(function(x){return x.entryIdx===sel.entryIdx;})[0];
+      if(a) return 'Акт ' + a.number + (a.title ? ': ' + a.title : '');
+    }
+    if(sel.type === 'scene'){
+      var s = state.sections.scenes.filter(function(x){return x.entryIdx===sel.entryIdx;})[0];
+      if(s) return 'Сцена ' + s.number + (s.title ? ': ' + s.title : '');
+    }
+    return 'Весь текст';
+  }
+
+  // ---------------- Masks ----------------
+  function seededRand(seed){
+    var x = Math.sin(seed) * 10000;
+    return x - Math.floor(x);
+  }
+  function hintMaskHtml(text, seed){
+    var parts = text.split(/(\s+)/);
+    var out = '';
+    var wordIdx = 0;
+    for(var p=0; p<parts.length; p++){
+      var part = parts[p];
+      if(part === '' ) continue;
+      if(/^\s+$/.test(part)){ out += escHtml(part); continue; }
+      wordIdx++;
+      out += hintWordHtml(part, seed, wordIdx);
+    }
+    return out;
+  }
+
+  // Максимум 3 подсвеченные буквы на слово, и они не должны идти подряд.
+  function hintWordHtml(word, seed, wordIdx){
+    var out = '';
+    var runVisible = null;
+    var runBuf = '';
+    var revealedCount = 0;
+    var lastRevealedPos = -10;
+    function flush(){
+      if(runBuf === '') return;
+      out += '<span class="' + (runVisible ? 'fw' : 'dots') + '">' + escHtml(runBuf) + '</span>';
+      runBuf = '';
+    }
+    for(var i=0;i<word.length;i++){
+      var ch = word[i];
+      if(/[a-zA-Zа-яА-ЯёЁ]/.test(ch)){
+        var eligible = revealedCount < 3 && (i - lastRevealedPos) >= 2;
+        var vis = false;
+        if(eligible){
+          var r = seededRand(seed*131 + wordIdx*29.7 + i*7.13);
+          vis = r < 0.5;
+        }
+        if(vis){ revealedCount++; lastRevealedPos = i; }
+        if(runVisible === null) runVisible = vis;
+        if(vis !== runVisible){ flush(); runVisible = vis; }
+        runBuf += ch;
+      } else {
+        flush();
+        out += escHtml(ch);
+        runVisible = null;
+      }
+    }
+    flush();
+    return out;
+  }
+  function firstWordMask(text){
+    var parts = text.split(/(\s+)/);
+    var doneFirst = false;
+    return parts.map(function(p){
+      if(/^\s+$/.test(p)) return p;
+      if(!doneFirst){ doneFirst = true; return p; }
+      return p.replace(/[^\s]/g, '_');
+    }).join('');
+  }
+
+  // ---------------- Persistence ----------------
+  // Uses localStorage so the script survives page reloads even when this
+  // file is opened directly in a browser (not only inside Claude).
+  function persist(){
+    try{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        scriptText: state.scriptText, myRole: state.myRole, mode: state.mode,
+        pointer: state.pointer, screen: state.screen, selection: state.selection,
+        fontScale: state.fontScale, nightMode: state.nightMode, strictScene: state.strictScene
+      }));
+    }catch(e){}
+  }
+
+  function loadPersisted(){
+    try{
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if(raw){
+        var data = JSON.parse(raw);
+        state.fontScale = data.fontScale || 1;
+        state.nightMode = !!data.nightMode;
+        state.strictScene = !!data.strictScene;
+        if(data.scriptText){
+          var parsed = parseScript(data.scriptText);
+          state.scriptText = data.scriptText;
+          state.entries = parsed.entries;
+          state.speakers = parsed.speakers;
+          state.sections = parsed.sections;
+          state.myRole = data.myRole || null;
+          state.mode = data.mode || 'full';
+          state.pointer = data.pointer || 0;
+          state.selection = data.selection || {type:'all', entryIdx:null};
+          recomputeView();
+          state.screen = state.myRole ? 'read' : 'role';
+        }
+      }
+    }catch(e){}
+    render();
+  }
+
+  // ---------------- Actions ----------------
+  function handleFile(file){
+    var reader = new FileReader();
+    reader.onload = function(e){
+      loadText(e.target.result);
+    };
+    reader.readAsText(file, 'UTF-8');
+  }
+
+  function loadText(text){
+    var parsed = parseScript(text);
+    if(!parsed.entries.length){
+      alert('Не удалось найти реплики в тексте. Проверьте формат: имена ролей ПРОПИСНЫМИ БУКВАМИ с двоеточием, реплики разделены пустой строкой.');
+      return;
+    }
+    state.scriptText = text;
+    state.entries = parsed.entries;
+    state.speakers = parsed.speakers;
+    state.sections = parsed.sections;
+    state.selection = {type:'all', entryIdx:null};
+    state.myRole = null;
+    state.mode = 'full';
+    state.pointer = 0;
+    recomputeView();
+    state.screen = parsed.speakers.length ? 'role' : 'read';
+    persist();
+    render();
+  }
+
+  function selectRole(name){
+    state.myRole = name;
+    recomputeView();
+    state.pointer = 0;
+    state.screen = 'read';
+    persist();
+    render();
+  }
+
+  function setMode(mode){
+    state.mode = mode;
+    state.pointer = 0;
+    persist();
+    render();
+  }
+
+  function selectPart(selection){
+    state.selection = selection;
+    recomputeView();
+    state.pointer = 0;
+    state.screen = 'read';
+    persist();
+    render();
+  }
+
+  function resetPointer(){
+    state.pointer = 0;
+    persist();
+    render();
+  }
+
+  function changeFontScale(delta){
+    var next = Math.round((state.fontScale + delta) * 10) / 10;
+    if(next < 1) next = 1;
+    if(next > 1.5) next = 1.5;
+    state.fontScale = next;
+    persist();
+    applyTheme();
+    updateSettingsPanel();
+  }
+
+  function toggleNightMode(){
+    state.nightMode = !state.nightMode;
+    persist();
+    applyTheme();
+    updateSettingsPanel();
+  }
+
+  function toggleSettings(){
+    state.settingsOpen = !state.settingsOpen;
+    if(state.settingsOpen) state.modeMenuOpen = false;
+    render();
+  }
+
+  function toggleModeMenu(){
+    state.modeMenuOpen = !state.modeMenuOpen;
+    if(state.modeMenuOpen) state.settingsOpen = false;
+    render();
+  }
+
+  function selectModeFromMenu(id){
+    state.modeMenuOpen = false;
+    setMode(id);
+  }
+
+  function toggleActCollapsed(actEntryIdx){
+    state.tocCollapsedActs[actEntryIdx] = !state.tocCollapsedActs[actEntryIdx];
+    render();
+  }
+
+  function toggleStrictScene(){
+    state.strictScene = !state.strictScene;
+    recomputeView();
+    state.pointer = 0;
+    persist();
+    render();
+  }
+
+  // Применяет тему/масштаб шрифта без полной перерисовки экрана
+  function applyTheme(){
+    document.body.classList.toggle('night', !!state.nightMode);
+    document.body.style.setProperty('--scale', state.fontScale);
+  }
+
+  function advance(){
+    if(state.mode === 'full') return;
+    var max = ownLineCount();
+    if(state.pointer < max){
+      state.pointer++;
+      persist();
+      render();
+      requestAnimationFrame(function(){
+        var el = document.querySelector('.reveal-in');
+        if(el) el.scrollIntoView({behavior:'smooth', block:'center'});
+      });
+    }
+  }
+
+  function changeScript(){
+    state.screen = 'upload';
+    state.settingsOpen = false;
+    state.modeMenuOpen = false;
+    render();
+  }
+  function changeRole(){
+    state.screen = 'role';
+    state.settingsOpen = false;
+    state.modeMenuOpen = false;
+    render();
+  }
+
+  // ---------------- Render: Upload ----------------
+  function renderUpload(){
+    var hasExisting = !!state.scriptText;
+    app.innerHTML =
+      '<div class="upload-wrap">' +
+        '<div>' +
+          '<div class="eyebrow">Прогонка · off-book</div>' +
+          '<div class="marquee">Заучивание<br><span>роли</span></div>' +
+          '<div class="sub">'+(hasExisting
+            ? 'Загрузка нового файла заменит текущий текст, выбранную роль и прогресс. Имена персонажей — ПРОПИСНЫМИ, реплики разделены пустой строкой.'
+            : 'Загрузите текст пьесы (.txt). Имена персонажей — ПРОПИСНЫМИ, реплики разделены пустой строкой.')+'</div>' +
+        '</div>' +
+        '<label class="dropzone" id="dz">' +
+          '<div class="icon">&#9636;</div>' +
+          '<div class="label">'+(hasExisting?'Загрузить новый .txt':'Загрузить .txt')+'</div>' +
+          '<div class="hint">нажмите, чтобы выбрать файл</div>' +
+          '<input type="file" id="fileInput" accept=".txt,text/plain">' +
+        '</label>' +
+        '<div class="or">или вставьте текст</div>' +
+        '<textarea class="paste" id="pasteArea" placeholder="ИВАН:\nТы сегодня приходил?\n\nМАРИЯ:\nДа, около шести."></textarea>' +
+        '<button class="btn" id="pasteBtn">'+(hasExisting?'Заменить текст':'Разобрать текст')+'</button>' +
+        (hasExisting ? '<button class="btn ghost" id="cancelUpload">Отмена, вернуться к тексту</button>' : '') +
+      '</div>';
+
+    document.getElementById('fileInput').addEventListener('change', function(e){
+      if(e.target.files && e.target.files[0]) handleFile(e.target.files[0]);
+    });
+    document.getElementById('pasteBtn').addEventListener('click', function(){
+      var t = document.getElementById('pasteArea').value;
+      if(t.trim()) loadText(t);
+    });
+    if(hasExisting){
+      document.getElementById('cancelUpload').addEventListener('click', function(){
+        state.screen = 'read';
+        render();
+      });
+    }
+  }
+
+  // ---------------- Render: Role picker ----------------
+  function renderRole(){
+    var chips = state.speakers.map(function(sp, i){
+      var rot = (i % 2 === 0) ? '-1.5deg' : '1.2deg';
+      return '<button class="tape" data-role="'+escAttr(sp.name)+'" style="background:'+sp.color+'; --rot:'+rot+';">'+
+        escHtml(sp.name) + '<span class="count">'+sp.count+' реплик'+pluralSuffix(sp.count)+'</span></button>';
+    }).join('');
+
+    app.innerHTML =
+      '<div class="role-wrap">' +
+        '<div>' +
+          '<div class="eyebrow">Шаг 2 из 2</div>' +
+          '<h2 style="font-size:19px; margin-top:4px;">Какую роль учим?</h2>' +
+        '</div>' +
+        '<div class="role-list">'+chips+'</div>' +
+        '<div class="no-role"><button class="btn ghost" id="noRole">Смотреть весь текст без роли</button></div>' +
+      '</div>';
+
+    Array.prototype.forEach.call(document.querySelectorAll('.tape'), function(btn){
+      btn.addEventListener('click', function(){ selectRole(btn.getAttribute('data-role')); });
+    });
+    document.getElementById('noRole').addEventListener('click', function(){
+      state.myRole = null; state.mode='full'; state.pointer=0; recomputeView(); state.screen='read'; persist(); render();
+    });
+  }
+
+  function pluralSuffix(n){
+    // simple ru pluralization for "реплика/реплики/реплик"
+    var n10 = n % 10, n100 = n % 100;
+    if(n10===1 && n100!==11) return 'а';
+    if(n10>=2 && n10<=4 && (n100<10 || n100>=20)) return 'и';
+    return '';
+  }
+
+  // ---------------- Render: Reading screen ----------------
+  var MODES = [
+    {id:'full', label:'Весь текст'},
+    {id:'seq-all', label:'По репликам'},
+    {id:'seq-own', label:'Свои реплики'},
+    {id:'hint', label:'Подсказка'},
+    {id:'firstword', label:'Первое слово'}
+  ];
+
+  function renderRead(){
+    var roleColor = state.myRole ? speakerColor(state.myRole) : '#555';
+
+    var roleTagHtml = state.myRole
+      ? '<button class="role-tag" id="roleTagBtn" style="background:'+roleColor+'; border:none; cursor:pointer;">'+escHtml(state.myRole)+'</button>'
+      : '<button class="role-tag" id="roleTagBtn" style="background:#3a332b; border:none; cursor:pointer;">роль &#8250;</button>';
+
+    var hasSections = (state.sections.acts.length + state.sections.scenes.length) > 0;
+
+    var max = ownLineCount();
+    var showProgress = state.mode !== 'full' && max > 0;
+    var pct = showProgress ? Math.round((state.pointer/max)*100) : 0;
+
+    var currentModeLabel = (MODES.filter(function(m){return m.id===state.mode;})[0] || MODES[0]).label;
+
+    app.innerHTML =
+      '<div class="topbar">' +
+        '<button class="icon-btn" id="tocIconBtn" title="Оглавление">&#9776;</button>' +
+        roleTagHtml +
+        '<button class="mode-trigger-btn" id="modeMenuToggle" style="margin-right:auto;">'+
+          (state.modeMenuOpen ? '&#9650; ' : '&#9660; ') + escHtml(currentModeLabel) +
+        '</button>' +
+        '<button class="icon-btn" id="settingsBtn" title="Настройки" style="font-size:22px;">&#9881;</button>' +
+        (state.modeMenuOpen ? renderModeMenu() : '') +
+        (state.settingsOpen ? renderSettingsPanel() : '') +
+      '</div>' +
+      (showProgress ? '<div class="progress"><div class="progress-fill" style="width:'+pct+'%;"></div></div>' : '') +
+      '<div class="stage" id="stageArea"><div class="page" id="pageArea"></div></div>' +
+      (state.mode!=='full' ? '<div class="tap-hint">'+(max>0 && state.pointer>=max ? 'Готово · нажмите «Свои реплики» ещё раз, чтобы начать сначала' : 'Нажмите на текст, чтобы открыть следующую реплику')+'</div>' : '');
+
+    document.getElementById('roleTagBtn').addEventListener('click', changeRole);
+    document.getElementById('settingsBtn').addEventListener('click', function(ev){ ev.stopPropagation(); toggleSettings(); });
+    document.getElementById('modeMenuToggle').addEventListener('click', function(ev){ ev.stopPropagation(); toggleModeMenu(); });
+    if(state.settingsOpen) wireSettingsPanel();
+    if(state.modeMenuOpen) wireModeMenu();
+    document.getElementById('tocIconBtn').addEventListener('click', openToc);
+
+    renderPageContent();
+
+    document.getElementById('stageArea').addEventListener('click', function(ev){
+      if(ev.target.closest('.role-tag') || ev.target.closest('.mode-menu') || ev.target.closest('.mode-trigger-btn')) return;
+      if(state.modeMenuOpen || state.settingsOpen){
+        state.modeMenuOpen = false;
+        state.settingsOpen = false;
+        render();
+        return;
+      }
+      advance();
+    });
+  }
+
+  function openToc(){
+    state.screen = 'toc';
+    state.settingsOpen = false;
+    state.modeMenuOpen = false;
+    render();
+  }
+
+  // ---------------- Mode dropdown menu ----------------
+  function renderModeMenu(){
+    var items = MODES.map(function(m){
+      return '<button class="mode-menu-item'+(state.mode===m.id?' active':'')+'" data-mode="'+m.id+'">'+m.label+'</button>';
+    }).join('');
+    return '<div class="mode-menu" id="modeMenu">'+items+'</div>';
+  }
+
+  function wireModeMenu(){
+    Array.prototype.forEach.call(document.querySelectorAll('.mode-menu-item'), function(btn){
+      btn.addEventListener('click', function(ev){ ev.stopPropagation(); selectModeFromMenu(btn.getAttribute('data-mode')); });
+    });
+  }
+
+  // ---------------- Settings panel (font size / night mode) ----------------
+  function renderSettingsPanel(){
+    return '<div class="settings-panel" id="settingsPanel">' +
+      '<div class="settings-row">' +
+        '<span class="settings-label">Размер текста</span>' +
+        '<div class="stepper">' +
+          '<button class="stepper-btn" id="fontMinus">&minus;</button>' +
+          '<span class="stepper-val" id="fontVal">'+state.fontScale.toFixed(1)+'&times;</span>' +
+          '<button class="stepper-btn" id="fontPlus">+</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="settings-row">' +
+        '<span class="settings-label">Ночной режим</span>' +
+        '<button class="switch'+(state.nightMode?' on':'')+'" id="nightSwitch" role="switch" aria-checked="'+(state.nightMode?'true':'false')+'"><span class="switch-knob"></span></button>' +
+      '</div>' +
+      '<button class="settings-link" id="settingsUploadBtn">Загрузить новый файл</button>' +
+    '</div>';
+  }
+
+  function wireSettingsPanel(){
+    document.getElementById('fontMinus').addEventListener('click', function(ev){ ev.stopPropagation(); changeFontScale(-0.1); });
+    document.getElementById('fontPlus').addEventListener('click', function(ev){ ev.stopPropagation(); changeFontScale(0.1); });
+    document.getElementById('nightSwitch').addEventListener('click', function(ev){ ev.stopPropagation(); toggleNightMode(); });
+    document.getElementById('settingsUploadBtn').addEventListener('click', function(ev){ ev.stopPropagation(); changeScript(); });
+    updateSettingsPanel();
+  }
+
+  // Обновляет уже отрисованную панель настроек без перерисовки всего экрана
+  function updateSettingsPanel(){
+    var val = document.getElementById('fontVal');
+    if(val) val.textContent = state.fontScale.toFixed(1)+'\u00d7';
+    var minus = document.getElementById('fontMinus');
+    if(minus) minus.disabled = state.fontScale <= 1;
+    var plus = document.getElementById('fontPlus');
+    if(plus) plus.disabled = state.fontScale >= 1.5;
+    var sw = document.getElementById('nightSwitch');
+    if(sw){ sw.classList.toggle('on', !!state.nightMode); sw.setAttribute('aria-checked', state.nightMode ? 'true' : 'false'); }
+  }
+
+  function headingHtml(e){
+    return '<div class="direction">'+escHtml(e.text)+'</div>';
+  }
+
+  function renderPageContent(){
+    var pageEl = document.getElementById('pageArea');
+    if(!pageEl) return;
+    var html = '';
+    var entries = state.viewEntries || [];
+
+    if(!entries.length){
+      pageEl.innerHTML = '<div class="done-msg">В этой части текста нет реплик</div>';
+      return;
+    }
+
+    if(state.mode === 'full'){
+      entries.forEach(function(e){
+        if(e.type !== 'line'){ html += headingHtml(e); return; }
+        var isOwn = e.speaker === state.myRole;
+        html += lineRow(e, speakerColor(e.speaker), isOwn, e.text, false);
+      });
+      pageEl.innerHTML = html;
+      return;
+    }
+
+    // "свои реплики": чужие реплики видны целиком всегда, свои — по одной по тапу
+    if(state.mode === 'seq-own'){
+      entries.forEach(function(e){
+        if(e.type !== 'line'){ html += headingHtml(e); return; }
+        var color = speakerColor(e.speaker);
+        var isOwn = e.speaker === state.myRole;
+        if(!isOwn){ html += lineRow(e, color, false, e.text, false); return; }
+        var revealedOwn = e.ownIndex < state.pointer;
+        if(revealedOwn){ html += lineRow(e, color, true, e.text, false, e.ownIndex === state.pointer-1); }
+        else{ html += maskedRow(e, color, '···'); }
+      });
+      var maxOwn = ownLineCount();
+      if(maxOwn > 0 && state.pointer >= maxOwn) html += '<div class="done-msg">— конец текста —</div>';
+      pageEl.innerHTML = html;
+      return;
+    }
+
+    // "по репликам" / "подсказка" / "первое слово": реплики других ролей открываются
+    // сразу пачкой до следующей своей реплики; своя реплика — по тапу, в своём стиле маски
+    if(!state.myRole){
+      // роль не выбрана — показываем как обычный текст
+      entries.forEach(function(e){
+        if(e.type !== 'line'){ html += headingHtml(e); return; }
+        html += lineRow(e, speakerColor(e.speaker), false, e.text, false);
+      });
+      pageEl.innerHTML = html;
+      return;
+    }
+
+    var ownIdxArr = state.ownEntryIndices || [];
+    var targetEntryIndex = (state.pointer < ownIdxArr.length) ? ownIdxArr[state.pointer] : entries.length;
+    var lastRevealedTargetIndex = (state.pointer > 0) ? ownIdxArr[state.pointer - 1] : -1;
+
+    for(var idx = 0; idx <= targetEntryIndex && idx < entries.length; idx++){
+      var e = entries[idx];
+      if(e.type !== 'line'){ html += headingHtml(e); continue; }
+      var color = speakerColor(e.speaker);
+      var isOwn = e.speaker === state.myRole;
+
+      if(idx < targetEntryIndex){
+        // контекст (или уже открытая своя реплика) — показываем целиком
+        html += lineRow(e, color, isOwn, e.text, false, idx === lastRevealedTargetIndex);
+        continue;
+      }
+
+      // idx === targetEntryIndex: это следующая своя реплика — ещё закрыта
+      var maskContent;
+      if(state.mode === 'seq-all') maskContent = '···';
+      else if(state.mode === 'hint') maskContent = hintMaskHtml(e.text, e.ownIndex + 1);
+      else maskContent = firstWordMaskHtml(e.text);
+      html += maskedRow(e, color, maskContent);
+    }
+
+    if(targetEntryIndex >= entries.length) html += '<div class="done-msg">— конец текста —</div>';
+
+    pageEl.innerHTML = html;
+  }
+
+  function firstWordMaskHtml(text){
+    var m = text.match(/^(\s*)(\S+)([\s\S]*)$/);
+    if(!m) return escHtml(firstWordMask(text));
+    var lead = m[1], first = m[2], rest = m[3];
+    var restMasked = rest.replace(/[^\s]/g, '_');
+    return '<span class="fw">'+escHtml(lead+first)+'</span><span class="dots">'+escHtml(restMasked)+'</span>';
+  }
+
+  function lineRow(e, color, isOwn, textHtml, _unused, justRevealed){
+    return '<div class="line'+(isOwn?' own':'')+(justRevealed?' reveal-in':'')+'" style="border-left-color:'+color+';">' +
+      '<div class="who" style="color:'+color+';">'+escHtml(e.speaker)+'</div>' +
+      '<div class="txt">'+escHtml(textHtml)+'</div>' +
+    '</div>';
+  }
+
+  function maskedRow(e, color, innerHtml){
+    return '<div class="line" style="border-left-color:'+color+';">' +
+      '<div class="who" style="color:'+color+';">'+escHtml(e.speaker)+'</div>' +
+      '<div class="txt"><div class="mask-block">'+innerHtml+'</div></div>' +
+    '</div>';
+  }
+
+  function escHtml(s){
+    return String(s==null?'':s).replace(/[&<>]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; });
+  }
+  function escAttr(s){ return escHtml(s).replace(/"/g,'&quot;'); }
+
+  // ---------------- Render: Table of contents (acts/scenes) ----------------
+  function renderToc(){
+    var acts = state.sections.acts;
+    var scenes = state.sections.scenes;
+    var rootScenes = scenes.filter(function(s){ return s.actEntryIdx === -1; });
+    var sel = state.selection || {type:'all'};
+
+    function isActive(type, idx){ return sel.type===type && sel.entryIdx===idx; }
+
+    var html = '<button class="toc-row toc-all'+(sel.type==='all'?' active':'')+'" data-type="all">Весь текст</button>';
+
+    acts.forEach(function(a){
+      var actScenes = scenes.filter(function(s){ return s.actEntryIdx === a.entryIdx; });
+      var collapsed = !!state.tocCollapsedActs[a.entryIdx];
+      html += '<div class="toc-act-row">' +
+        '<button class="toc-row toc-act'+(isActive('act', a.entryIdx)?' active':'')+'" data-type="act" data-idx="'+a.entryIdx+'">Акт '+escHtml(a.number)+(a.title?': '+escHtml(a.title):'')+'</button>' +
+        (actScenes.length ? '<button class="toc-act-collapse" data-act-idx="'+a.entryIdx+'" title="Показать/скрыть сцены">'+(collapsed?'&#9660;':'&#9650;')+'</button>' : '') +
+      '</div>';
+      actScenes.forEach(function(s){
+        html += '<button class="toc-row toc-scene'+(isActive('scene', s.entryIdx)?' active':'')+(collapsed?' hidden':'')+'" data-type="scene" data-idx="'+s.entryIdx+'">Сцена '+escHtml(s.number)+(s.title?': '+escHtml(s.title):'')+'</button>';
+      });
+    });
+
+    rootScenes.forEach(function(s){
+      html += '<button class="toc-row toc-scene'+(isActive('scene', s.entryIdx)?' active':'')+'" data-type="scene" data-idx="'+s.entryIdx+'">Сцена '+escHtml(s.number)+(s.title?': '+escHtml(s.title):'')+'</button>';
+    });
+
+    app.innerHTML =
+      '<div class="toc-wrap">' +
+        '<div class="toc-header">' +
+          '<button class="icon-btn" id="tocBack">&#8592;</button>' +
+          '<div class="eyebrow">Что репетируем</div>' +
+        '</div>' +
+        '<label class="toc-strict-toggle">' +
+          '<input type="checkbox" id="strictSceneCheckbox"'+(state.strictScene?' checked':'')+'>' +
+          '<span>Только текст сцены</span>' +
+        '</label>' +
+        '<div class="toc-list">'+html+'</div>' +
+      '</div>';
+
+    document.getElementById('tocBack').addEventListener('click', function(){ state.screen='read'; render(); });
+    document.getElementById('strictSceneCheckbox').addEventListener('change', function(ev){ ev.stopPropagation(); toggleStrictScene(); });
+    Array.prototype.forEach.call(document.querySelectorAll('.toc-act-collapse'), function(btn){
+      btn.addEventListener('click', function(ev){ ev.stopPropagation(); toggleActCollapsed(parseInt(btn.getAttribute('data-act-idx'),10)); });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.toc-row'), function(btn){
+      btn.addEventListener('click', function(){
+        var type = btn.getAttribute('data-type');
+        if(type === 'all') selectPart({type:'all', entryIdx:null});
+        else selectPart({type:type, entryIdx: parseInt(btn.getAttribute('data-idx'),10)});
+      });
+    });
+  }
+
+  // ---------------- Router ----------------
+  function render(){
+    applyTheme();
+    if(state.screen === 'upload') renderUpload();
+    else if(state.screen === 'role') renderRole();
+    else if(state.screen === 'toc') renderToc();
+    else renderRead();
+  }
+
+  loadPersisted();
+})();
+</script>
+</body>
+</html>
