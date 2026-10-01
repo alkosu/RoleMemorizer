@@ -36,6 +36,8 @@
     --purple:#7a5c8e;
     --teal:#3f7d7d;
     --scale:1;
+    --cmt:#2f5d8a;
+    --cmt-bg:rgba(62,108,158,.13);
   }
   body.night{
     --page:#3a3a38;
@@ -44,6 +46,8 @@
     --ink-dim:#a29a8c;
     --mask:#242320;
     --mask-2:#2c2a26;
+    --cmt:#a9c8ea;
+    --cmt-bg:rgba(169,200,234,.12);
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
   html,body{margin:0; padding:0; height:100%; background:var(--stage); color:var(--page); font-family:'IBM Plex Mono',monospace; overscroll-behavior:none;}
@@ -151,6 +155,31 @@
 
   .tap-hint{position:fixed; left:0; right:0; bottom:14px; text-align:center; font-family:'Oswald',sans-serif; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-dim); pointer-events:none; z-index:4;}
   .done-msg{text-align:center; font-family:'Oswald',sans-serif; letter-spacing:.06em; text-transform:uppercase; color:var(--amber-dim); padding:20px 0; font-size:13px;}
+
+  /* ---------- Скрытые реплики, открываемые по одной ---------- */
+  .line.tappable .mask-block{cursor:pointer;}
+  .line.tappable:active .mask-block{filter:brightness(1.18);}
+
+  /* ---------- Комментарии ---------- */
+  /* текст страницы не выделяется долгим нажатием — оно открывает комментарий */
+  .page{-webkit-user-select:none; user-select:none; -webkit-touch-callout:none;}
+  .w-target{background:rgba(232,163,61,.5); border-radius:2px; box-shadow:0 0 0 2px rgba(232,163,61,.5);}
+  .cmt{font-style:italic; font-size:.84em; color:var(--cmt); background:var(--cmt-bg); border-radius:3px; padding:1px 5px; margin:0 3px; cursor:pointer; white-space:pre-wrap;}
+  .cmt::before{content:'\270E\00a0'; font-style:normal; opacity:.75;}
+  .settings-note{font-size:11px; color:#8d8474; line-height:1.4;}
+
+  .sheet-backdrop{position:fixed; inset:0; z-index:50; background:rgba(10,8,6,.62); display:flex; justify-content:center; align-items:flex-start; padding:calc(env(safe-area-inset-top, 0px) + 56px) 14px 14px; animation:fadein .18s ease;}
+  .sheet{width:100%; max-width:480px; background:#1c1916; color:#ece2cd; border:1px solid #3a332b; border-radius:6px; box-shadow:0 16px 40px rgba(0,0,0,.6); padding:16px; display:flex; flex-direction:column; gap:12px;}
+  .sheet-title{font-family:'Oswald',sans-serif; font-weight:600; font-size:15px; letter-spacing:.05em; text-transform:uppercase; color:var(--amber);}
+  .sheet-text{font-size:13px; line-height:1.55; color:#cfc5b2;}
+  .sheet-context{font-size:13px; line-height:1.5; color:#a89f8f; background:#141210; border-left:3px solid var(--amber-dim); border-radius:2px; padding:8px 10px; white-space:pre-wrap; max-height:6.2em; overflow:hidden;}
+  .sheet-context b{font-family:'Oswald',sans-serif; font-weight:600; letter-spacing:.04em; color:#cfc5b2;}
+  .sheet-context .caret{color:var(--amber); font-weight:600;}
+  .sheet-input{width:100%; min-height:96px; background:#141210; border:1px solid #3a332b; border-radius:4px; color:#ece2cd; font-family:'IBM Plex Mono',monospace; font-size:16px; line-height:1.45; padding:10px; resize:vertical;}
+  .sheet-input:focus{outline:none; border-color:var(--amber-dim);}
+  .sheet-actions{display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end;}
+  .sheet-actions .btn{padding:10px 14px;}
+  .btn.danger{background:transparent; border:1px solid var(--red); color:#e07a70; margin-right:auto;}
 </style>
 </head>
 <body>
@@ -183,6 +212,10 @@
     settingsOpen: false,       // transient UI state, not persisted
     modeMenuOpen: false,        // выпадающее меню выбора режима (transient, не сохраняется)
     tocCollapsedActs: {},       // {actEntryIdx: true} — какие акты свёрнуты в оглавлении (session-only)
+    comments: [],               // [{id, off, text}] — off: позиция в scriptText, куда вставлен комментарий
+    fileName: '',               // имя загруженного файла (для имени выгрузки)
+    revealedOwn: {},            // режим "свои реплики": {глобальный индекс реплики: true} — открытые по тапу
+    lastRevealed: null,         // только что открытая реплика (для анимации), не сохраняется
     strictScene: false          // галка "Только текст сцены" — по умолчанию не установлена (текст не обрезается на границе сцены)
   };
 
@@ -197,8 +230,18 @@
   }
 
   function parseScript(text){
-    var norm = text.replace(/\r\n/g,'\n').replace(/\r/g,'\n');
-    var blocks = norm.split(/\n[ \t]*\n+/).map(function(b){return b.trim();}).filter(Boolean);
+    var norm = normalizeText(text);
+    // Блоки, разделённые пустой строкой; запоминаем позицию начала блока в исходном тексте,
+    // чтобы комментарии можно было привязать к точному месту файла.
+    var blocks = [];
+    function pushBlock(raw, start){
+      var lead = raw.match(/^\s*/)[0].length;
+      var t = raw.trim();
+      if(t) blocks.push({text:t, start:start+lead});
+    }
+    var sepRe = /\n[ \t]*\n+/g, lastPos = 0, sm;
+    while((sm = sepRe.exec(norm))){ pushBlock(norm.slice(lastPos, sm.index), lastPos); lastPos = sm.index + sm[0].length; }
+    pushBlock(norm.slice(lastPos), lastPos);
     var entries = [];
     var speakerOrder = [];
     var speakerCounts = {};
@@ -210,7 +253,8 @@
     var ACT_RE = /^(?:АКТ|ACT)\s+([^\s.:\-–—()]+)\.?\s*(?:[-–—:]\s*)?([^(\n]*)/i;
     var SCENE_RE = /^(?:СЦЕНА|SCENE)\s+([^\s.:\-–—()]+)\.?\s*(?:[-–—:]\s*)?([^(\n]*)/i;
 
-    blocks.forEach(function(block){
+    blocks.forEach(function(b){
+      var block = b.text;
       var lines = block.split('\n');
       var first = lines[0];
 
@@ -221,7 +265,7 @@
         var idx = entries.length;
         var title = actM[2].trim().replace(/[.:\s-]+$/,'');
         curActIdx = idx; curSceneIdx = -1;
-        var actEntry = {type:'act', speaker:null, text:block, number:actM[1], title:title, actEntryIdx: idx, sceneEntryIdx: -1};
+        var actEntry = {type:'act', speaker:null, text:block, number:actM[1], title:title, actEntryIdx: idx, sceneEntryIdx: -1, srcStart: b.start};
         entries.push(actEntry);
         acts.push({entryIdx: idx, number: actM[1], title: title});
         return;
@@ -230,7 +274,7 @@
         var idx2 = entries.length;
         var title2 = sceneM[2].trim().replace(/[.:\s-]+$/,'');
         curSceneIdx = idx2;
-        var sceneEntry = {type:'scene', speaker:null, text:block, number:sceneM[1], title:title2, actEntryIdx: curActIdx, sceneEntryIdx: idx2};
+        var sceneEntry = {type:'scene', speaker:null, text:block, number:sceneM[1], title:title2, actEntryIdx: curActIdx, sceneEntryIdx: idx2, srcStart: b.start};
         entries.push(sceneEntry);
         scenes.push({entryIdx: idx2, number: sceneM[1], title: title2, actEntryIdx: curActIdx});
         return;
@@ -239,14 +283,18 @@
       var m = first.match(/^([^:]{1,50}):\s*(.*)$/);
       if(m && isUpperName(m[1])){
         var speaker = m[1].trim().replace(/\s+/g,' ');
-        var rest = [m[2]].concat(lines.slice(1)).join('\n').trim();
+        var colon = block.indexOf(':');
+        var after = block.slice(colon+1);
+        var rest = after.trim();
+        var textStart = b.start + colon + 1 + after.match(/^\s*/)[0].length;
         if(speakerOrder.indexOf(speaker) === -1) speakerOrder.push(speaker);
         speakerCounts[speaker] = (speakerCounts[speaker]||0) + 1;
-        entries.push({type:'line', speaker: speaker, text: rest, actEntryIdx: curActIdx, sceneEntryIdx: curSceneIdx});
+        entries.push({type:'line', speaker: speaker, text: rest, actEntryIdx: curActIdx, sceneEntryIdx: curSceneIdx, srcStart: textStart});
       } else {
-        entries.push({type:'direction', speaker:null, text: block, actEntryIdx: curActIdx, sceneEntryIdx: curSceneIdx});
+        entries.push({type:'direction', speaker:null, text: block, actEntryIdx: curActIdx, sceneEntryIdx: curSceneIdx, srcStart: b.start});
       }
     });
+    entries.forEach(function(e, i){ e.idx = i; });
 
     var speakers = speakerOrder.map(function(name, i){
       return {name:name, color: TAPE_COLORS[i % TAPE_COLORS.length].hex, count: speakerCounts[name]};
@@ -371,6 +419,262 @@
     }).join('');
   }
 
+  // ---------------- Comments ----------------
+  // Комментарий хранится как {id, off, text}, где off — позиция в "чистом" тексте файла.
+  // В выгружаемом файле он вставляется в эту позицию в виде  */ текст /*
+  var ANNOTATED_KEY = 'role-memorizer-annotated';
+
+  function normalizeText(t){
+    return String(t == null ? '' : t).replace(/\r\n/g,'\n').replace(/\r/g,'\n');
+  }
+
+  function cleanCommentText(t){
+    return String(t || '').replace(/\*\//g,'').replace(/\/\*/g,'').replace(/\s+/g,' ').trim();
+  }
+
+  // Вынимает из текста комментарии */ ... /* и возвращает чистый текст + список комментариев
+  function extractComments(norm){
+    var re = / ?\*\/([\s\S]*?)\/\*/g, out = '', last = 0, m, id = 1, comments = [];
+    while((m = re.exec(norm))){
+      out += norm.slice(last, m.index);
+      var t = cleanCommentText(m[1]);
+      if(t) comments.push({id: id++, off: out.length, text: t});
+      last = m.index + m[0].length;
+    }
+    out += norm.slice(last);
+    return {text: out, comments: comments};
+  }
+
+  function sortedComments(){
+    return (state.comments || []).slice().sort(function(a, b){ return (a.off - b.off) || (a.id - b.id); });
+  }
+
+  function buildAnnotatedText(){
+    var src = state.scriptText || '', out = '', pos = 0;
+    sortedComments().forEach(function(c){
+      var o = Math.max(pos, Math.min(src.length, c.off));
+      out += src.slice(pos, o) + ' */ ' + c.text + ' /*';
+      pos = o;
+    });
+    return out + src.slice(pos);
+  }
+
+  // Сохраняет файл с комментариями в локальное хранилище браузера
+  function saveAnnotatedFile(){
+    try{
+      if(!state.comments || !state.comments.length){ localStorage.removeItem(ANNOTATED_KEY); return; }
+      localStorage.setItem(ANNOTATED_KEY, JSON.stringify({
+        fileName: exportFileName(), text: buildAnnotatedText(), savedAt: new Date().toISOString()
+      }));
+    }catch(e){}
+  }
+
+  function exportFileName(){
+    var base = (state.fileName || 'текст').replace(/\.txt$/i, '').replace(/ \(с комментариями\)$/, '');
+    return base + ' (с комментариями).txt';
+  }
+
+  function exportAnnotated(){
+    var blob = new Blob([buildAnnotatedText()], {type:'text/plain;charset=utf-8'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = exportFileName();
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ a.remove(); URL.revokeObjectURL(url); }, 2000);
+  }
+
+  function nextCommentId(){
+    var max = 0;
+    (state.comments || []).forEach(function(c){ if(c.id > max) max = c.id; });
+    return max + 1;
+  }
+
+  function entryAt(off){
+    for(var i=0;i<state.entries.length;i++){
+      var e = state.entries[i];
+      if(e.srcStart != null && off >= e.srcStart && off <= e.srcStart + e.text.length) return e;
+    }
+    return null;
+  }
+
+  function commitComment(off, raw, existing){
+    var text = cleanCommentText(raw);
+    if(existing){
+      if(!text) state.comments = state.comments.filter(function(c){ return c !== existing; });
+      else if(text === existing.text) return;
+      else existing.text = text;
+    } else {
+      if(!text) return;
+      state.comments.push({id: nextCommentId(), off: off, text: text});
+    }
+    persist();
+    saveAnnotatedFile();
+    if(state.screen === 'read'){ renderPageContent(); updateSettingsPanel(); }
+  }
+
+  function pluralRu(n, forms){
+    var n10 = n % 10, n100 = n % 100;
+    if(n10===1 && n100!==11) return forms[0];
+    if(n10>=2 && n10<=4 && (n100<10 || n100>=20)) return forms[1];
+    return forms[2];
+  }
+
+  // Текст реплики: каждое слово — отдельный span (для точного места комментария),
+  // комментарии — вставки между словами.
+  function annotatedHtml(e){
+    var t = e.text || '';
+    if(e.srcStart == null) return escHtml(t);
+    var base = e.srcStart, pos = 0, out = '';
+    sortedComments().forEach(function(c){
+      if(c.off < base || c.off > base + t.length) return;
+      var rel = c.off - base;
+      out += wordsHtml(t.slice(pos, rel), pos);
+      out += '<span class="cmt" data-cid="'+c.id+'">'+escHtml(c.text)+'</span>';
+      pos = rel;
+    });
+    return out + wordsHtml(t.slice(pos), pos);
+  }
+
+  function wordsHtml(str, base){
+    var out = '', off = base;
+    str.split(/(\s+)/).forEach(function(p){
+      if(!p) return;
+      if(/^\s+$/.test(p)) out += escHtml(p);
+      else out += '<span class="w" data-e="'+(off + p.length)+'">'+escHtml(p)+'</span>';
+      off += p.length;
+    });
+    return out;
+  }
+
+  // ---------------- Sheet (модальное окно) ----------------
+  var sheetEl = null;
+  function openSheet(opts){
+    closeSheet();
+    var wrap = document.createElement('div');
+    wrap.className = 'sheet-backdrop';
+    wrap.innerHTML = '<div class="sheet" role="dialog" aria-modal="true">' +
+      (opts.title ? '<div class="sheet-title">'+escHtml(opts.title)+'</div>' : '') +
+      (opts.bodyHtml || '') +
+      '<div class="sheet-actions"></div></div>';
+    var actions = wrap.querySelector('.sheet-actions');
+    opts.buttons.forEach(function(b){
+      var btn = document.createElement('button');
+      btn.className = 'btn' + (b.cls ? ' ' + b.cls : '');
+      btn.textContent = b.label;
+      btn.addEventListener('click', function(ev){ ev.stopPropagation(); b.onClick(); });
+      actions.appendChild(btn);
+    });
+    wrap.addEventListener('click', function(ev){ ev.stopPropagation(); });
+    document.body.appendChild(wrap);
+    sheetEl = wrap;
+    sheetEl._onClose = opts.onClose || null;
+    return wrap;
+  }
+  function closeSheet(){
+    if(!sheetEl) return;
+    var cb = sheetEl._onClose;
+    sheetEl.remove();
+    sheetEl = null;
+    if(cb) cb();
+  }
+  document.addEventListener('keydown', function(ev){ if(ev.key === 'Escape' && sheetEl) closeSheet(); });
+
+  function contextHtml(off){
+    var src = state.scriptText || '';
+    var e = entryAt(off);
+    var from = e ? e.srcStart : 0;
+    var to = e ? e.srcStart + e.text.length : src.length;
+    var start = Math.max(from, off - 90);
+    var end = Math.min(to, off + 30);
+    return (e && e.type === 'line' ? '<b>'+escHtml(e.speaker)+':</b> ' : '') +
+      (start > from ? '…' : '') + escHtml(src.slice(start, off)) +
+      '<span class="caret">&#9613;</span>' +
+      escHtml(src.slice(off, end)) + (end < to ? '…' : '');
+  }
+
+  function openCommentSheet(o){
+    var existing = o.comment || null;
+    var off = existing ? existing.off : o.off;
+    var body = '<div class="sheet-context">'+contextHtml(off)+'</div>' +
+      '<textarea class="sheet-input" id="cmtInput" rows="4" placeholder="Комментарий к этому месту">'+escHtml(existing ? existing.text : '')+'</textarea>';
+    function save(){
+      var v = document.getElementById('cmtInput').value;
+      closeSheet();
+      commitComment(off, v, existing);
+    }
+    var buttons = [];
+    if(existing) buttons.push({label:'Удалить', cls:'danger', onClick: function(){ closeSheet(); commitComment(off, '', existing); }});
+    buttons.push({label:'Отмена', cls:'ghost', onClick: closeSheet});
+    buttons.push({label:'Сохранить', onClick: save});
+    var w = openSheet({title: existing ? 'Комментарий' : 'Новый комментарий', bodyHtml: body, buttons: buttons, onClose: o.onClose});
+    var ta = w.querySelector('#cmtInput');
+    ta.addEventListener('keydown', function(ev){
+      if(ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)){ ev.preventDefault(); save(); }
+    });
+    setTimeout(function(){ ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }, 30);
+  }
+
+  // ---------------- Long press → комментарий ----------------
+  var LONG_PRESS_MS = 550;
+  var lp = {timer:null, x:0, y:0, fired:false};
+  var suppressClick = false;
+
+  function cancelLongPress(){
+    if(lp.timer){ clearTimeout(lp.timer); lp.timer = null; }
+  }
+  window.addEventListener('scroll', cancelLongPress, true);
+
+  function nearestWord(host, x, y){
+    var best = null, bestD = Infinity;
+    Array.prototype.forEach.call(host.querySelectorAll('.w'), function(el){
+      var r = el.getBoundingClientRect();
+      var dy = y < r.top ? r.top - y : (y > r.bottom ? y - r.bottom : 0);
+      var dx = x < r.left ? r.left - x : (x > r.right ? x - r.right : 0);
+      var d = dy * 1000 + dx;
+      if(d < bestD){ bestD = d; best = el; }
+    });
+    return best;
+  }
+
+  function wireLongPress(stage){
+    stage.addEventListener('pointerdown', function(ev){
+      if(ev.button) return;
+      if(state.modeMenuOpen || state.settingsOpen || sheetEl) return;
+      if(ev.target.closest('.cmt')) return;
+      var host = ev.target.closest('[data-entry]');
+      if(!host) return;
+      var wEl = ev.target.closest('.w');
+      lp.x = ev.clientX; lp.y = ev.clientY; lp.fired = false;
+      cancelLongPress();
+      lp.timer = setTimeout(function(){
+        lp.timer = null;
+        lp.fired = true;
+        suppressClick = true;
+        startCommentAt(host, wEl);
+      }, LONG_PRESS_MS);
+    });
+    stage.addEventListener('pointermove', function(ev){
+      if(lp.timer && (Math.abs(ev.clientX - lp.x) > 10 || Math.abs(ev.clientY - lp.y) > 10)) cancelLongPress();
+    });
+    stage.addEventListener('pointerup', function(){
+      cancelLongPress();
+      if(lp.fired){ lp.fired = false; setTimeout(function(){ suppressClick = false; }, 60); }
+    });
+    stage.addEventListener('pointercancel', cancelLongPress);
+    stage.addEventListener('contextmenu', function(ev){ if(ev.target.closest('.page')) ev.preventDefault(); });
+  }
+
+  function startCommentAt(host, wEl){
+    var e = state.entries[parseInt(host.getAttribute('data-entry'), 10)];
+    if(!e || e.srcStart == null) return;
+    if(!wEl || !host.contains(wEl)) wEl = nearestWord(host, lp.x, lp.y);
+    var rel = wEl ? parseInt(wEl.getAttribute('data-e'), 10) : e.text.length;
+    if(wEl) wEl.classList.add('w-target');
+    try{ if(navigator.vibrate) navigator.vibrate(15); }catch(err){}
+    openCommentSheet({off: e.srcStart + rel, onClose: function(){ if(wEl) wEl.classList.remove('w-target'); }});
+  }
+
   // ---------------- Persistence ----------------
   // Uses localStorage so the script survives page reloads even when this
   // file is opened directly in a browser (not only inside Claude).
@@ -379,7 +683,8 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         scriptText: state.scriptText, myRole: state.myRole, mode: state.mode,
         pointer: state.pointer, screen: state.screen, selection: state.selection,
-        fontScale: state.fontScale, nightMode: state.nightMode, strictScene: state.strictScene
+        fontScale: state.fontScale, nightMode: state.nightMode, strictScene: state.strictScene,
+        comments: state.comments, fileName: state.fileName, revealedOwn: Object.keys(state.revealedOwn)
       }));
     }catch(e){}
   }
@@ -393,8 +698,13 @@
         state.nightMode = !!data.nightMode;
         state.strictScene = !!data.strictScene;
         if(data.scriptText){
-          var parsed = parseScript(data.scriptText);
-          state.scriptText = data.scriptText;
+          var cleanText = normalizeText(data.scriptText);
+          var parsed = parseScript(cleanText);
+          state.scriptText = cleanText;
+          state.comments = Array.isArray(data.comments) ? data.comments : [];
+          state.fileName = data.fileName || '';
+          state.revealedOwn = {};
+          (data.revealedOwn || []).forEach(function(k){ state.revealedOwn[k] = true; });
           state.entries = parsed.entries;
           state.speakers = parsed.speakers;
           state.sections = parsed.sections;
@@ -414,35 +724,87 @@
   function handleFile(file){
     var reader = new FileReader();
     reader.onload = function(e){
-      loadText(e.target.result);
+      loadText(e.target.result, file.name);
     };
     reader.readAsText(file, 'UTF-8');
   }
 
-  function loadText(text){
-    var parsed = parseScript(text);
+  function loadText(text, fileName){
+    // Комментарии вида */ ... /* из загружаемого файла (например, ранее выгруженного)
+    // вынимаются из текста и снова становятся редактируемыми комментариями.
+    var ex = extractComments(normalizeText(text));
+    var parsed = parseScript(ex.text);
     if(!parsed.entries.length){
       alert('Не удалось найти реплики в тексте. Проверьте формат: имена ролей ПРОПИСНЫМИ БУКВАМИ с двоеточием, реплики разделены пустой строкой.');
       return;
     }
-    state.scriptText = text;
-    state.entries = parsed.entries;
-    state.speakers = parsed.speakers;
-    state.sections = parsed.sections;
-    state.selection = {type:'all', entryIdx:null};
-    state.myRole = null;
-    state.mode = 'full';
+    function apply(){
+      state.scriptText = ex.text;
+      state.comments = ex.comments;
+      state.fileName = fileName || '';
+      state.entries = parsed.entries;
+      state.speakers = parsed.speakers;
+      state.sections = parsed.sections;
+      state.selection = {type:'all', entryIdx:null};
+      state.myRole = null;
+      state.mode = 'full';
+      resetProgress();
+      recomputeView();
+      state.screen = parsed.speakers.length ? 'role' : 'read';
+      persist();
+      saveAnnotatedFile();
+      render();
+    }
+    var n = (state.comments || []).length;
+    if(state.scriptText && n){
+      openSheet({
+        title: 'К текущему файлу есть комментарии',
+        bodyHtml: '<div class="sheet-text">В тексте ' + n + ' ' + pluralRu(n, ['комментарий','комментария','комментариев']) +
+          '. После загрузки нового файла они будут удалены. Выгрузить текст с комментариями перед загрузкой?</div>',
+        buttons: [
+          {label:'Отмена', cls:'ghost', onClick: closeSheet},
+          {label:'Не выгружать', cls:'ghost', onClick: function(){ closeSheet(); apply(); }},
+          {label:'Выгрузить и загрузить', onClick: function(){ exportAnnotated(); closeSheet(); setTimeout(apply, 300); }}
+        ]
+      });
+      return;
+    }
+    apply();
+  }
+
+  // Сбрасывает прогресс открытия реплик во всех режимах
+  function resetProgress(){
     state.pointer = 0;
-    recomputeView();
-    state.screen = parsed.speakers.length ? 'role' : 'read';
+    state.revealedOwn = {};
+    state.lastRevealed = null;
+  }
+
+  // Режим "свои реплики": открываем только ту реплику, на которую нажали
+  function revealOwn(entryIdx){
+    if(state.revealedOwn[entryIdx]) return;
+    state.revealedOwn[entryIdx] = true;
+    state.lastRevealed = entryIdx;
     persist();
-    render();
+    renderPageContent();
+    state.lastRevealed = null;
+    updateReadChrome();
+  }
+
+  function revealedOwnCount(){
+    return (state.viewEntries||[]).filter(function(e){
+      return e.type==='line' && e.speaker===state.myRole && state.revealedOwn[e.idx];
+    }).length;
+  }
+
+  // Сколько своих реплик уже открыто (для прогресса) — в зависимости от режима
+  function ownProgress(){
+    return state.mode === 'seq-own' ? revealedOwnCount() : state.pointer;
   }
 
   function selectRole(name){
     state.myRole = name;
     recomputeView();
-    state.pointer = 0;
+    resetProgress();
     state.screen = 'read';
     persist();
     render();
@@ -450,7 +812,7 @@
 
   function setMode(mode){
     state.mode = mode;
-    state.pointer = 0;
+    resetProgress();
     persist();
     render();
   }
@@ -458,14 +820,14 @@
   function selectPart(selection){
     state.selection = selection;
     recomputeView();
-    state.pointer = 0;
+    resetProgress();
     state.screen = 'read';
     persist();
     render();
   }
 
   function resetPointer(){
-    state.pointer = 0;
+    resetProgress();
     persist();
     render();
   }
@@ -512,7 +874,7 @@
   function toggleStrictScene(){
     state.strictScene = !state.strictScene;
     recomputeView();
-    state.pointer = 0;
+    resetProgress();
     persist();
     render();
   }
@@ -571,16 +933,20 @@
         '<div class="or">или вставьте текст</div>' +
         '<textarea class="paste" id="pasteArea" placeholder="ИВАН:\nТы сегодня приходил?\n\nМАРИЯ:\nДа, около шести."></textarea>' +
         '<button class="btn" id="pasteBtn">'+(hasExisting?'Заменить текст':'Разобрать текст')+'</button>' +
+        (hasExisting && state.comments.length ? '<button class="btn ghost" id="uploadExportBtn">Выгрузить текст с комментариями ('+state.comments.length+')</button>' : '') +
         (hasExisting ? '<button class="btn ghost" id="cancelUpload">Отмена, вернуться к тексту</button>' : '') +
       '</div>';
 
     document.getElementById('fileInput').addEventListener('change', function(e){
       if(e.target.files && e.target.files[0]) handleFile(e.target.files[0]);
+      e.target.value = '';
     });
     document.getElementById('pasteBtn').addEventListener('click', function(){
       var t = document.getElementById('pasteArea').value;
-      if(t.trim()) loadText(t);
+      if(t.trim()) loadText(t, '');
     });
+    var upExp = document.getElementById('uploadExportBtn');
+    if(upExp) upExp.addEventListener('click', exportAnnotated);
     if(hasExisting){
       document.getElementById('cancelUpload').addEventListener('click', function(){
         state.screen = 'read';
@@ -611,7 +977,7 @@
       btn.addEventListener('click', function(){ selectRole(btn.getAttribute('data-role')); });
     });
     document.getElementById('noRole').addEventListener('click', function(){
-      state.myRole = null; state.mode='full'; state.pointer=0; recomputeView(); state.screen='read'; persist(); render();
+      state.myRole = null; state.mode='full'; resetProgress(); recomputeView(); state.screen='read'; persist(); render();
     });
   }
 
@@ -643,7 +1009,7 @@
 
     var max = ownLineCount();
     var showProgress = state.mode !== 'full' && max > 0;
-    var pct = showProgress ? Math.round((state.pointer/max)*100) : 0;
+    var pct = showProgress ? Math.round((ownProgress()/max)*100) : 0;
 
     var currentModeLabel = (MODES.filter(function(m){return m.id===state.mode;})[0] || MODES[0]).label;
 
@@ -658,9 +1024,9 @@
         (state.modeMenuOpen ? renderModeMenu() : '') +
         (state.settingsOpen ? renderSettingsPanel() : '') +
       '</div>' +
-      (showProgress ? '<div class="progress"><div class="progress-fill" style="width:'+pct+'%;"></div></div>' : '') +
+      (showProgress ? '<div class="progress"><div class="progress-fill" id="progressFill" style="width:'+pct+'%;"></div></div>' : '') +
       '<div class="stage" id="stageArea"><div class="page" id="pageArea"></div></div>' +
-      (state.mode!=='full' ? '<div class="tap-hint">'+(max>0 && state.pointer>=max ? 'Готово · нажмите «Свои реплики» ещё раз, чтобы начать сначала' : 'Нажмите на текст, чтобы открыть следующую реплику')+'</div>' : '');
+      (state.mode!=='full' ? '<div class="tap-hint" id="tapHint">'+escHtml(tapHintText())+'</div>' : '');
 
     document.getElementById('roleTagBtn').addEventListener('click', changeRole);
     document.getElementById('settingsBtn').addEventListener('click', function(ev){ ev.stopPropagation(); toggleSettings(); });
@@ -671,7 +1037,9 @@
 
     renderPageContent();
 
-    document.getElementById('stageArea').addEventListener('click', function(ev){
+    var stageEl = document.getElementById('stageArea');
+    stageEl.addEventListener('click', function(ev){
+      if(suppressClick){ suppressClick = false; return; } // это было долгое нажатие
       if(ev.target.closest('.role-tag') || ev.target.closest('.mode-menu') || ev.target.closest('.mode-trigger-btn')) return;
       if(state.modeMenuOpen || state.settingsOpen){
         state.modeMenuOpen = false;
@@ -679,8 +1047,41 @@
         render();
         return;
       }
+      var cmtEl = ev.target.closest('.cmt');
+      if(cmtEl){
+        var cid = parseInt(cmtEl.getAttribute('data-cid'), 10);
+        var c = state.comments.filter(function(x){ return x.id === cid; })[0];
+        if(c) openCommentSheet({comment: c});
+        return;
+      }
+      if(state.mode === 'seq-own'){
+        var maskEl = ev.target.closest('[data-reveal]');
+        if(maskEl) revealOwn(parseInt(maskEl.getAttribute('data-reveal'), 10));
+        return;
+      }
       advance();
     });
+    wireLongPress(stageEl);
+  }
+
+  function tapHintText(){
+    var max = ownLineCount();
+    var done = max > 0 && ownProgress() >= max;
+    if(state.mode === 'seq-own'){
+      return done ? 'Все реплики открыты · выберите «Свои реплики» ещё раз, чтобы скрыть'
+                  : 'Нажмите на скрытую реплику, чтобы открыть её';
+    }
+    return done ? 'Готово · нажмите «Свои реплики» ещё раз, чтобы начать сначала'
+                : 'Нажмите на текст, чтобы открыть следующую реплику';
+  }
+
+  // Обновляет прогресс и подсказку без перерисовки экрана (сохраняется позиция прокрутки)
+  function updateReadChrome(){
+    var max = ownLineCount();
+    var fill = document.getElementById('progressFill');
+    if(fill && max > 0) fill.style.width = Math.round((ownProgress()/max)*100) + '%';
+    var hint = document.getElementById('tapHint');
+    if(hint) hint.textContent = tapHintText();
   }
 
   function openToc(){
@@ -719,8 +1120,15 @@
         '<span class="settings-label">Ночной режим</span>' +
         '<button class="switch'+(state.nightMode?' on':'')+'" id="nightSwitch" role="switch" aria-checked="'+(state.nightMode?'true':'false')+'"><span class="switch-knob"></span></button>' +
       '</div>' +
+      '<button class="settings-link" id="settingsExportBtn">'+exportLabel()+'</button>' +
       '<button class="settings-link" id="settingsUploadBtn">Загрузить новый файл</button>' +
+      '<div class="settings-note">Долгое нажатие на слово — комментарий к этому месту. Нажатие на комментарий — изменить или удалить.</div>' +
     '</div>';
+  }
+
+  function exportLabel(){
+    var n = (state.comments || []).length;
+    return 'Выгрузить текст с комментариями' + (n ? ' ('+n+')' : '');
   }
 
   function wireSettingsPanel(){
@@ -728,6 +1136,7 @@
     document.getElementById('fontPlus').addEventListener('click', function(ev){ ev.stopPropagation(); changeFontScale(0.1); });
     document.getElementById('nightSwitch').addEventListener('click', function(ev){ ev.stopPropagation(); toggleNightMode(); });
     document.getElementById('settingsUploadBtn').addEventListener('click', function(ev){ ev.stopPropagation(); changeScript(); });
+    document.getElementById('settingsExportBtn').addEventListener('click', function(ev){ ev.stopPropagation(); exportAnnotated(); });
     updateSettingsPanel();
   }
 
@@ -739,12 +1148,14 @@
     if(minus) minus.disabled = state.fontScale <= 1;
     var plus = document.getElementById('fontPlus');
     if(plus) plus.disabled = state.fontScale >= 1.5;
+    var exp = document.getElementById('settingsExportBtn');
+    if(exp) exp.textContent = exportLabel();
     var sw = document.getElementById('nightSwitch');
     if(sw){ sw.classList.toggle('on', !!state.nightMode); sw.setAttribute('aria-checked', state.nightMode ? 'true' : 'false'); }
   }
 
   function headingHtml(e){
-    return '<div class="direction">'+escHtml(e.text)+'</div>';
+    return '<div class="direction" data-entry="'+e.idx+'">'+annotatedHtml(e)+'</div>';
   }
 
   function renderPageContent(){
@@ -768,19 +1179,19 @@
       return;
     }
 
-    // "свои реплики": чужие реплики видны целиком всегда, свои — по одной по тапу
+    // "свои реплики": чужие реплики видны целиком всегда, свои скрыты;
+    // по тапу открывается только та реплика, на которую нажали
     if(state.mode === 'seq-own'){
       entries.forEach(function(e){
         if(e.type !== 'line'){ html += headingHtml(e); return; }
         var color = speakerColor(e.speaker);
         var isOwn = e.speaker === state.myRole;
         if(!isOwn){ html += lineRow(e, color, false, e.text, false); return; }
-        var revealedOwn = e.ownIndex < state.pointer;
-        if(revealedOwn){ html += lineRow(e, color, true, e.text, false, e.ownIndex === state.pointer-1); }
-        else{ html += maskedRow(e, color, '···'); }
+        if(state.revealedOwn[e.idx]){ html += lineRow(e, color, true, e.text, false, e.idx === state.lastRevealed); }
+        else{ html += maskedRow(e, color, '···', e.idx); }
       });
       var maxOwn = ownLineCount();
-      if(maxOwn > 0 && state.pointer >= maxOwn) html += '<div class="done-msg">— конец текста —</div>';
+      if(maxOwn > 0 && revealedOwnCount() >= maxOwn) html += '<div class="done-msg">— все реплики открыты —</div>';
       pageEl.innerHTML = html;
       return;
     }
@@ -837,12 +1248,13 @@
   function lineRow(e, color, isOwn, textHtml, _unused, justRevealed){
     return '<div class="line'+(isOwn?' own':'')+(justRevealed?' reveal-in':'')+'" style="border-left-color:'+color+';">' +
       '<div class="who" style="color:'+color+';">'+escHtml(e.speaker)+'</div>' +
-      '<div class="txt">'+escHtml(textHtml)+'</div>' +
+      '<div class="txt" data-entry="'+e.idx+'">'+annotatedHtml(e)+'</div>' +
     '</div>';
   }
 
-  function maskedRow(e, color, innerHtml){
-    return '<div class="line" style="border-left-color:'+color+';">' +
+  function maskedRow(e, color, innerHtml, revealIdx){
+    var tap = revealIdx != null;
+    return '<div class="line'+(tap?' tappable':'')+'"'+(tap?' data-reveal="'+revealIdx+'"':'')+' style="border-left-color:'+color+';">' +
       '<div class="who" style="color:'+color+';">'+escHtml(e.speaker)+'</div>' +
       '<div class="txt"><div class="mask-block">'+innerHtml+'</div></div>' +
     '</div>';
